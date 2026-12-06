@@ -1,8 +1,6 @@
 import io
 import numpy as np
 from PIL import Image
-import matplotlib.pyplot as plt
-from scipy import ndimage
 
 '''
 AREA FOR NOTES ABOUT THE PROGRAM AS A WHOLE. ADD NICE INTRO HERE
