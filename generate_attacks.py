@@ -1,5 +1,6 @@
 import os
 import torch
+import numpy as np
 import torchattacks
 from model_setup import DEVICE, load_model, load_test_images, measure_accuracy
 
@@ -58,6 +59,7 @@ def generate(attack, images, labels):
 if __name__ == "__main__":
     # set the random seed so the attacks are reproducible
     torch.manual_seed(SEED)
+    np.random.seed(SEED)
     # make the output folder if it does not already exist
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 

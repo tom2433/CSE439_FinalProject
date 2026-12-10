@@ -2,15 +2,6 @@ import io
 import numpy as np
 from PIL import Image
 
-'''
-AREA FOR NOTES ABOUT THE PROGRAM AS A WHOLE. ADD NICE INTRO HERE
-
-NOTE convolution_matrix -> CM
-
-
-
-'''
-
 # These are the two Gaussian Blur Kernals (Convolution Matricies) we will be using
 # They are responsible for how many pixels are taken into account when blurring
 # See the below link for more details
