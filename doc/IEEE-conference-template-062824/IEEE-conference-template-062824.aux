@@ -6,7 +6,7 @@
 \citation{og-resnet}
 \citation{fgsm-paper}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {II}Background}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Background on Attacks Used}{1}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Residual Learning and The ResNet Classifier}{1}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Fast Gradient Sign Method (FGSM)}{1}{}\protected@file@percent }
 \citation{pgd-paper}
@@ -14,18 +14,31 @@
 \citation{og-carlini-paper}
 \citation{og-carlini-paper}
 \citation{one-pixel-attack}
-\citation{og-resnet}
-\citation{pytorch-cifar-models}
-\citation{cifar10-config}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Projected Gradient Descent (PGD)}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Carlini--Wagner (C\&W)}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}One-Pixel Attack}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Guassian Blur}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-G}}Bit-Depth Reduction}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-H}}Median Filtering}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-I}}JPEG Compression}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {III}Experiment Design and Methodology}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}ResNet--20 Classifier}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Background on Filters Used}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Gaussian Blur}{2}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Example image undergoing Gaussian blurring.}}{3}{}\protected@file@percent }
+\newlabel{fig:gaussian-blur}{{1}{3}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Five-by-five Guassian kernel (weights).}}{3}{}\protected@file@percent }
+\newlabel{fig:gaussian-kernel}{{2}{3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Bit-Depth Reduction}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Example image undergoing bit-depth reduction.}}{3}{}\protected@file@percent }
+\newlabel{fig:bit-depth-effect}{{3}{3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Median Filtering}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Example image undergoing median filtering.}}{3}{}\protected@file@percent }
+\newlabel{fig:median-effect}{{4}{3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}JPEG Compression}{3}{}\protected@file@percent }
+\citation{og-resnet}
+\citation{pytorch-cifar-models}
+\citation{cifar10-config}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Example image undergoing JPEG compression.}}{4}{}\protected@file@percent }
+\newlabel{fig:jpeg-effect}{{5}{4}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces A visualization of the JPEG pipeline.}}{4}{}\protected@file@percent }
+\newlabel{fig:jpeg-pipeline}{{6}{4}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experiment Design and Methodology}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}ResNet--20 Classifier}{4}{}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{references}
 \bibcite{fgsm-paper}{1}
@@ -36,9 +49,9 @@
 \bibcite{one-pixel-attack}{6}
 \bibcite{pytorch-cifar-models}{7}
 \bibcite{cifar10-config}{8}
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Attack Performance}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {V}Mitigation and Results}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion and Limitations}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{3}{}\protected@file@percent }
-\gdef \@abspage@last{3}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Attack Performance}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Mitigation and Results}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Discussion and Limitations}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Conclusion}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{5}{}\protected@file@percent }
+\gdef \@abspage@last{5}
