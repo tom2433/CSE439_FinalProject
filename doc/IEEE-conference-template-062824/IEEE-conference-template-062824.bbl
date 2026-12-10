@@ -67,4 +67,17 @@ J.~Su, D.~V. Vargas, and S.~Kouichi, ``One pixel attack for fooling deep neural
   \url{https://arxiv.org/abs/1710.08864}
 \BIBentrySTDinterwordspacing
 
+\bibitem{pytorch-cifar-models}
+\BIBentryALTinterwordspacing
+{chenyaofo}, ``{PyTorch CIFAR Models},'' GitHub Repository. [Online].
+  Available: \url{https://github.com/chenyaofo/pytorch-cifar-models}
+\BIBentrySTDinterwordspacing
+
+\bibitem{cifar10-config}
+\BIBentryALTinterwordspacing
+------, ``Image classification codebase,'' GitHub Repository. [Online].
+  Available:
+  \url{https://github.com/chenyaofo/image-classification-codebase/blob/master/conf/cifar10.conf}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}

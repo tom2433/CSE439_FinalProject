@@ -97,16 +97,21 @@ After at most one-hundred iterations, the algorithm will converge onto one pixel
 \subsection{JPEG Compression}
 
 \section{Experiment Design and Methodology}
-This is going to be a section about our application design and methodology. I can write stuff about our classifier here.
+We tested each attack (FGSM, PGD, C\&W, One--Pixel) against the same classifier (ResNet--20), using each input filter (Guassian Blur, Bit-Depth Reduction, Median Filtering, JPEG Compression).
 
-\section{Trustworthiness Evaluation}
-I am not sure what is meant by ``Trustworthiness Evaluation,'' but I'm thinking we could replace this with a section about the aforementioned attacks' accuracy data, since we're not really building an application.
+\subsection{ResNet--20 Classifier}
+We used a Convolutional Neural Network (CNN) closely based on the classifier described by He, Zhang, Ren, and Sun \cite{og-resnet}. The specific PyTorch implementation of the model we used, ResNet--20, was obtained from the GitHub repository \texttt{chenyaofo/pytorch-cifar-models} \cite{pytorch-cifar-models}. We then created a simple python function, \texttt{classify(image)}, which receives a thirty-two by thirty-two pixel image, with each pixel having color values in the range $[0,255]$ for red, green, and blue. All pretrained parameters were held fixed for the duration of the experiment, an we did not fine-tune any part of the model.
+
+We preprocessed all input images in our \texttt{classify(image)} function by converting them to floating point tensors with new RGB pixel value ranges of $[0,1]$. We regularized each RGB channel of each input using $(x-\mu)/\sigma$ with $\mu=(0.4914,0.4822,0.4465)$ and $\sigma=(0.2023,0.1994,0.2010)$. These values for $\mu$ and $\sigma$ were taken directly from the original GitHub repository's author's CIFAR-10 configuration of ResNet-20, \texttt{chenyaofo/image-classification-codebase} in the file \texttt{/conf/cifar10.conf} \cite{cifar10-config}. Throughout the entire completion of this experiment, we kept this model in evaluation mode to ensure that the batch normalization used our specified values for normalization. We considered the model's outputted class to be the class with the highest output score using \texttt{softmax} to convert the raw scores into probabilities, and \texttt{argmax} to select the class with the highest probability. We used the same ResNet--20 classification model for all clean, adversarial, and filtered inputs.
+
+\section{Attack Performance}
+I think that this section could replace Dr. Jiang's ``Trustworthiness Evaluation'' section that she recommended in the project description. I'm thinking we could remove this section if we need to, for the sake of time, but otherwise we could just put some tables in here which could talk about the evaluations of the attacks described in prior studies.
 
 \section{Mitigation and Results}
 This is still a title that was taken verbatim from Dr. Jiang's section recommendations. I think that just ``Results'' would work well here, but I'm not sure what to put in place of ``Mitigation,'' since it doesn't really fit our context here. Maybe we just present some graphs with minor explanations (save the big ones for discussion).
 
 \section{Discussion and Limitations}
-Here we can obviously put some pictures and graphs in which contain our results and discuss them in detail. It would also be cool to talk about how to interpret them, and some things that our experiments did not take into account and what that could mean for the purpose of our project.
+Here we can talk about our pictures and graphs in a bit more detail. It would also be cool to talk about how to interpret them, and some things that our experiments did not take into account and what that could mean for the purpose of our project.
 
 \section{Conclusion}
 This is obviously going to be a conclusion. We could wrap things up here and say something cheesy. I don't know. I really hate conclusions.
