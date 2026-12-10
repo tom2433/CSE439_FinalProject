@@ -1,6 +1,4 @@
 \documentclass[conference]{IEEEtran}
-\IEEEoverridecommandlockouts
-% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 %Template version as of 6/27/2024
 
 \usepackage{comment}
@@ -31,12 +29,93 @@ englantj@miamioh.edu}
 
 % may need to update this, especially the filters and attacks used, if they change.
 \begin{abstract}
-The purpose of this experiment is to determine what type of filter, when applied to an input image, can increase the robustness of a ResNet-20 Convolutional Neural Network (CNN) classifier trained on the CIFAR-10 dataset against adversarial attacks. The filters tested include a three-by-three and a five-by-five Guassian blur, bit-depth reduction, median filtering, and Joint Photographic Experts Group (JPEG) compression. Attacks tested include Projected Gradient Descent (PGD), Carlini-Wagner (C\&W), and One-Pixel Attack.
+The purpose of this experiment is to determine what type of filter, when applied to an input image, can increase the robustness of a ResNet-20 Convolutional Neural Network (CNN) classifier trained on the CIFAR-10 dataset against adversarial attacks. The filters tested include a three-by-three Guassian blur; bit-depth reduction from one to seven bits; three-by-three, five-by-five, and seven-by-seven median filtering; and Joint Photographic Experts Group (JPEG) compression. Attacks tested include Projected Gradient Descent (PGD), Fast Gradient Sign Method (FGSM), Carlini--Wagner (C\&W), and One--Pixel Attack.
 \end{abstract}
 
+\section{Introduction}
+Neural network classifiers, like humans, can be fooled. Due to the complexities of these classifiers, the reasons for misclassifications are not as obvious, but for many of these models, a user can reliably cause a misclassification through a number of different techniques. In the context of image classification, examples created with the intent of misclassification are often referred to as \textit{adversarial examples}, and the reasons for their misclassifications can sometimes be explained mathematically \cite{fgsm-paper}.
 
+While it may not be entirely possible to create a completely foolproof classification model, some methods are promising. Filtering input images can provide some hope into protecting classification models against adversarial attacks. Some attacks may introduce small changes called \textit{perturbations} to the image, whereas a simple image filter can average these small changes into the original pieces of the image enough to the point where the perturbations are not noticeable anymore. Similarly, JPEG compression can even discard some of the original information about the image in the process of compression, potentially removing perturbations altogether \cite{adversarial-filter-paper}.
 
-% I've commented out this section since it contains all of the content from the default template. We'll overwrite this as we write our paper.
+\section{Background}
+The ``obvious'' answer to this problem is to make smarter classifiers, but this solution brings up another problem: making smarter classifiers is lot more difficult than it sounds. Simply adding more layers to existing neural networks might increase its accuracy on paper, but it does not always improve the model's ability to generalize. In fact, deeper networks can even result in a higher error rate in training, so overfitting is not the only unintended side effect of a higher number of layers \cite{og-resnet}. This exact problem motivated the creation of ResNet, a neural network classifier centered around residual learning.
+
+\subsection{Residual Learning and The ResNet Classifier}
+Unlike conventional learning, \textit{residual learning} allows the model to learn how to adjust its inputs through sequential layers instead of directly learning the desired output \cite{og-resnet}. As a simple example, imagine an input of $x = 1$ and a desired output of $H(x) = 2$. A conventional neural network might conclude from its learning, ``if $x = 1$, then $H(x) = 2$,'' whereas a residual neural network would more efficiently recognize that $H(x) = x + 1$, since $1 + 1 = 2$, especially if other training examples follow this $x + 1$ pattern. With image classification, examples are naturally much more complex than this. Since neural networks use layers of inputs and outputs in very high dimensions, this learning process is repeated more abstractly in residual \textit{blocks}. Given an input $x$ and desired output $H(x)$, a residual block will learn the difference between this desired output and the given input like so, with $F(x)$ representing the needed adjustment from the given layer:
+
+\[
+F(x) = H(x) - x
+\]
+
+This makes the final desired output of this layer $H(x) = F(x) + x$. This becomes especially useful if a block does not need to apply any changes to a given feature; in this case, the shortcut of ``zero change'' simply passes the previous input through to the next layer. This method naturally makes deeper networks much easier to optimize while also avoiding many of the side effects that come with a deeper network \cite{og-resnet}.
+
+\subsection{Fast Gradient Sign Method (FGSM)}
+The purpose of FGSM in the context of this experiment, like all other adversarial attacks in this paper, is to change an input image with the intention of making the classifier more likely to give an incorrect categorization. When compared to the other attack strategies discussed here, FGSM is considerably smart. Its strategy is centered around observing the loss function as it correlates to the input, then making appropriate changes to the input with the goal of increasing the loss as much as possible \cite{fgsm-paper}. Goodfellow, Slens, and Szegedy represent the loss function as $J(\theta, x, y)$, where $\theta$ is the classification model's fixed parameters, $x$ is the input image, and $y$ is the output categorization. By computing via backpropagation the loss gradient with respect to the input, FGSM attempts to determine how much and in which direction to move each input value to make a misclassification more likely:
+
+\[
+\nabla_{x}J(\theta,x,y)
+\]
+
+In the context of this experiment, the input values that FGSM modifies are the raw red, green, and blue (RGB) values of each pixel.
+
+\subsection{Projected Gradient Descent (PGD)}
+PGD is another adversarial attack with the same goal as FGSM. Similar to FGSM, PGD perturbs the input image by looking at the perturbations' effects on the output of the loss function \cite{pgd-paper}. Unlike FGSM, PGD uses multiple iterations to further perfect these perturbations towards maximizing the loss, and the word ``Projected'' implies that the iterated perturbations must be kept within a defined bound. With $x$ as the original input image; $t$ as the current iteration or ``step;'' $x^{t}$ as the version of the image at iteration $t$; $L$ as the model's loss function; $\nabla_{x}L$ as the function indicating the direction in which input changes would maximize the loss; $sign$ as a function which returns positive, negative, or zero; $\alpha$ as the scaler to scale the size of each iteration; and $\Pi_{x+S}$ as the returned result; each iteration's update is represented by the following equation:
+
+\[
+x^{t+1}=\Pi_{x+S}(x^{t}+\alpha sign(\nabla_{x}L(\theta,x^{t},y)))
+\]
+
+Here, $S$ is defined as the ``allowed perturbations'' \cite{pgd-paper}. After each of these updates, PGD may decide to change the values of these variables as it deems necessary, maintaining the goal of maximizing the output of the loss function $L$. 
+
+\subsection{Carlini--Wagner (C\&W)}
+Carlini and Wagner discuss multiple variants of their adversarial attacks, but the $L_{2}$ attack is the one used in this experiment. Carlini and Wagner's $L_{2}$ attack focuses on using as little perturbations as possible, while maintaining a goal slightly different from the previously discussed attacks: change an input image with the intention of making the classifier more likely to give a \textit{specific} incorrect categorization \cite{og-carlini-paper}. With $x$ representing the original image and $x'$ representing the perturbed image, $L_{2}$ attempts to minimize $w$, the array representing the changes needed to apply to the original image to accomplish its objective. The aforementioned changes are applied to the original image via the following function:
+
+\[
+x'=\frac{1}{2}(tanh(w)+1)
+\]
+
+By squaring the distortion given by $x'-x$, and adding an ``objective function'' denoted by $f(x')$, $L_{2}$ minimizes distortion while also aiming for the target class. Without $f(x')$, $L_{2}$ would simply return the image without any distortion, so $f(x')$ provides a balance for $w$ \cite{og-carlini-paper}.
+
+\subsection{One-Pixel Attack}
+This adversarial attack maintains the original objective of the other discussed attacks, but it differs significantly in its strategy. The One--Pixel Attack has a strong constraint of limiting itself to one pixel out of all pixels that make up the image, but it benefits from the fact that each perturbation only needs to be represented by 5 coordinates: an x--value; a y--value; and red, green, and blue values \cite{one-pixel-attack}. The One--Pixel Attack also does not need access to the model's gradients, making it more simple to perform. It utilizes differential evolution (DE) to determine which pixel to select and which color it should be. After creating a population, it creates children from these candidates, evaluates those children, and keeps the ones that outperform their parents, then repeats this process for a maximum number of one-hundred iterations. With $x_{i}$ indicating a candidate at position $i$, $g$ representing the index of the current generation, $F$ representing a scale parameter to limit changes, and $r_{1},r_{2},r_{3}$ representing random numbers, the next generation of candidates are determined by the following function:
+
+\[
+x_{i}(g+1)=x_{r1}(g)+F(x_{r2}(g)-x_{r3}(g)),
+\]
+\[
+r1\ne r2\ne r3
+\]
+
+After at most one-hundred iterations, the algorithm will converge onto one pixel location with three color values.
+
+\subsection{Guassian Blur}
+
+\subsection{Bit-Depth Reduction}
+
+\subsection{Median Filtering}
+
+\subsection{JPEG Compression}
+
+\section{Experiment Design and Methodology}
+This is going to be a section about our application design and methodology. I can write stuff about our classifier here.
+
+\section{Trustworthiness Evaluation}
+I am not sure what is meant by ``Trustworthiness Evaluation,'' but I'm thinking we could replace this with a section about the aforementioned attacks' accuracy data, since we're not really building an application.
+
+\section{Mitigation and Results}
+This is still a title that was taken verbatim from Dr. Jiang's section recommendations. I think that just ``Results'' would work well here, but I'm not sure what to put in place of ``Mitigation,'' since it doesn't really fit our context here. Maybe we just present some graphs with minor explanations (save the big ones for discussion).
+
+\section{Discussion and Limitations}
+Here we can obviously put some pictures and graphs in which contain our results and discuss them in detail. It would also be cool to talk about how to interpret them, and some things that our experiments did not take into account and what that could mean for the purpose of our project.
+
+\section{Conclusion}
+This is obviously going to be a conclusion. We could wrap things up here and say something cheesy. I don't know. I really hate conclusions.
+
+% here's the IEEE references section. See references.bib for specific references and follow existing format
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% I've commented out this section since it contains all of the content from the default template. It contains some latex techniques that might be useful as we write our paper.
 \begin{comment}
 
 \section{Introduction}
