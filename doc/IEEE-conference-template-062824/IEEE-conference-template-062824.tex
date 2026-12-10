@@ -13,7 +13,8 @@
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
-\title{An Evaluation of Input Filters as Defenses for ResNet-20 Under Adversarial Attacks}
+% An Evaluation of Adversarial Attack Robustness Through Input Filters Against ResNet-20
+\title{An Evaluation of Adversarial Attack Robustness Through Input Filters Against ResNet-20}
 
 \author{\IEEEauthorblockN{Tyler Stephenson}
 \IEEEauthorblockA{\textit{Miami University} \\
@@ -30,7 +31,8 @@ englantj@miamioh.edu}
 
 % may need to update this, especially the filters and attacks used, if they change.
 \begin{abstract}
-The purpose of this experiment is to determine what type of filter, when applied to an input image, can increase the robustness of a ResNet-20 Convolutional Neural Network (CNN) classifier trained on the CIFAR-10 dataset against adversarial attacks. The filters tested include a three-by-three Guassian blur; bit-depth reduction from one to seven bits; three-by-three, five-by-five, and seven-by-seven median filtering; and Joint Photographic Experts Group (JPEG) compression. Attacks tested include Projected Gradient Descent (PGD), Fast Gradient Sign Method (FGSM), Carlini--Wagner (C\&W), and One--Pixel Attack.
+
+The purpose of this experiment is to determine how input filters affect the robustness of different adversarial attacks against a Convolutional Neural Network (CNN) classifier, specifically ResNet--20, trained on the CIFAR--10 dataset. The filters tested include a three-by-three Guassian blur; bit-depth reduction from one to seven bits; three-by-three, five-by-five, and seven-by-seven median filtering; and Joint Photographic Experts Group (JPEG) compression. Attacks tested include Projected Gradient Descent (PGD), Fast Gradient Sign Method (FGSM), Carlini--Wagner (C\&W), and One--Pixel Attack.
 \end{abstract}
 
 \section{Introduction}
@@ -77,7 +79,7 @@ x'=\frac{1}{2}(tanh(w)+1)
 
 By squaring the distortion given by $x'-x$, and adding an ``objective function'' denoted by $f(x')$, $L_{2}$ minimizes distortion while also aiming for the target class. Without $f(x')$, $L_{2}$ would simply return the image without any distortion, so $f(x')$ provides a balance for $w$ \cite{og-carlini-paper}.
 
-\subsection{One-Pixel Attack}
+\subsection{One--Pixel Attack}
 This adversarial attack maintains the original objective of the other discussed attacks, but it differs significantly in its strategy. The One--Pixel Attack has a strong constraint of limiting itself to one pixel out of all pixels that make up the image, but it benefits from the fact that each perturbation only needs to be represented by 5 coordinates: an x--value; a y--value; and red, green, and blue values \cite{one-pixel-attack}. The One--Pixel Attack also does not need access to the model's gradients, making it more simple to perform. It utilizes differential evolution (DE) to determine which pixel to select and which color it should be. After creating a population, it creates children from these candidates, evaluates those children, and keeps the ones that outperform their parents, then repeats this process for a maximum number of one-hundred iterations. With $x_{i}$ indicating a candidate at position $i$, $g$ representing the index of the current generation, $F$ representing a scale parameter to limit changes, and $r_{1},r_{2},r_{3}$ representing random numbers, the next generation of candidates are determined by the following function:
 
 \[
@@ -176,11 +178,29 @@ We used a Convolutional Neural Network (CNN) closely based on the classifier des
 
 We preprocessed all input images in our \texttt{classify(image)} function by converting them to floating point tensors with new RGB pixel value ranges of $[0,1]$. We regularized each RGB channel of each input using $(x-\mu)/\sigma$ with $\mu=(0.4914,0.4822,0.4465)$ and $\sigma=(0.2023,0.1994,0.2010)$. These values for $\mu$ and $\sigma$ were taken directly from the original GitHub repository's author's CIFAR-10 configuration of ResNet-20, \texttt{chenyaofo/image-classification-codebase} in the file \texttt{/conf/cifar10.conf} \cite{cifar10-config}. Throughout the entire completion of this experiment, we kept this model in evaluation mode to ensure that the batch normalization used our specified values for normalization. We considered the model's outputted class to be the class with the highest output score using \texttt{softmax} to convert the raw scores into probabilities, and \texttt{argmax} to select the class with the highest probability. We used the same ResNet--20 classification model for all clean, adversarial, and filtered inputs.
 
-\section{Attack Performance}
-I think that this section could replace Dr. Jiang's ``Trustworthiness Evaluation'' section that she recommended in the project description. I'm thinking we could remove this section if we need to, for the sake of time, but otherwise we could just put some tables in here which could talk about the evaluations of the attacks described in prior studies.
+\section{Results}
+Upon viewing the results of our baseline classification accuracies, it becomes clear that our tested adversarial attacks are quite effective. Clean images, without any perturbations, are classified into their appropriate groups with $92.5$\% accuracy, and every attack tested lowers this value significantly.
 
-\section{Mitigation and Results}
-This is still a title that was taken verbatim from Dr. Jiang's section recommendations. I think that just ``Results'' would work well here, but I'm not sure what to put in place of ``Mitigation,'' since it doesn't really fit our context here. Maybe we just present some graphs with minor explanations (save the big ones for discussion).
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.0\columnwidth]{../../figures/attack_baselines.png}
+	\caption{A bar graph comparing classification accuracies of clean and perturbed images, without any input filters applied.}
+	\label{fig:attack_baselines}
+\end{figure}
+
+As seen in Fig.~\ref{fig:attack_baselines}, both PGD and C\&W outperform all other attacks in respect to misclassification accuracy. It is unclear to what extent this is true, since when visualizing the misclassification accuracy as the inverse of the baseline classification accuracy, both PGD and C\&W top out at $100.00$\%. Given that PGD is roughly an iterative implementation of FGSM, it may be expected that it would perform better than C\&W in this context, but our baseline accuracy results are inconclusive in determining this.
+
+Our baseline results do provide a clear visualization of the established unfiltered baselines upon which we can evaluate our preprocessing filters. Both PGD and C\&W resulted in the lowest classification accuracy, with FGSM following closely behind with only a $15.50$\% classification accuracy, and One--Pixel causing the smallest reduction down to $61.00$\%. While these results show how PGD and C\&W might prove to be more effective against our specific ResNet-20 classifier under their own tested configurations, it is not clear how robust these attacks may be against our input filters solely by interpreting the baselines; however, these baselines can provide context to how their performance can be interpreted under input filters.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.80\textwidth]{../../figures/filter_strength.png}
+	\caption{Effect of filter strength on the classification accuracies by ResNet--20 for both clean and adversarial CIFAR-10 images. Each panel represents an input filter, with the filter's strength increasing from left to right. The dotted black line represents classification accuracies from clean image inputs, and the colored lines represent that of the tested adversarial attacks.}
+	\label{fig:filter_strengths}
+\end{figure*}
+
+When looking at Fig.~\ref{fig:filter_strengths}, we interpret that most of our perturbation strategies cause more misclassification under both bit-depth reduction and JPEG compression.
+
 
 \section{Discussion and Limitations}
 Here we can talk about our pictures and graphs in a bit more detail. It would also be cool to talk about how to interpret them, and some things that our experiments did not take into account and what that could mean for the purpose of our project.

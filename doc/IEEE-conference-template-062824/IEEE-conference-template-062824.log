@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.8)  10 DEC 2026 17:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.8)  10 DEC 2026 18:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -314,13 +314,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-LaTeX Font Info:    Trying to load font information for U+msa on input line 45.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 45.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -333,7 +333,7 @@ f-dist/fonts/enc/dvips/base/8r.enc}
 <gaussian_effect.png, id=13, 643.203pt x 455.7828pt>
 File: gaussian_effect.png Graphic file (type png)
 <use gaussian_effect.png>
-Package pdftex.def Info: gaussian_effect.png  used on input line 101.
+Package pdftex.def Info: gaussian_effect.png  used on input line 103.
 (pdftex.def)             Requested size: 252.0pt x 178.56827pt.
 
 Underfull \vbox (badness 3281) has occurred while \output is active []
@@ -342,20 +342,20 @@ Underfull \vbox (badness 3281) has occurred while \output is active []
 <gaussian_kernel.png, id=21, 295.8252pt x 264.0264pt>
 File: gaussian_kernel.png Graphic file (type png)
 <use gaussian_kernel.png>
-Package pdftex.def Info: gaussian_kernel.png  used on input line 108.
+Package pdftex.def Info: gaussian_kernel.png  used on input line 110.
 (pdftex.def)             Requested size: 163.79846pt x 146.19394pt.
 <bit_depth_effect.png, id=22, 860.013pt x 234.1548pt>
 File: bit_depth_effect.png Graphic file (type png)
 <use bit_depth_effect.png>
-Package pdftex.def Info: bit_depth_effect.png  used on input line 124.
+Package pdftex.def Info: bit_depth_effect.png  used on input line 126.
 (pdftex.def)             Requested size: 252.0pt x 68.61058pt.
 <median_effect.png, id=23, 643.203pt x 233.1912pt>
 File: median_effect.png Graphic file (type png)
 <use median_effect.png>
-Package pdftex.def Info: median_effect.png  used on input line 140.
+Package pdftex.def Info: median_effect.png  used on input line 142.
 (pdftex.def)             Requested size: 252.0pt x 91.3605pt.
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-48.
+50.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
@@ -364,37 +364,37 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 <jpeg_effect.png, id=32, 860.013pt x 234.1548pt>
 File: jpeg_effect.png Graphic file (type png)
 <use jpeg_effect.png>
-Package pdftex.def Info: jpeg_effect.png  used on input line 152.
+Package pdftex.def Info: jpeg_effect.png  used on input line 154.
 (pdftex.def)             Requested size: 252.0pt x 68.61058pt.
 <jpeg_pipeline.png, id=33, 860.013pt x 180.675pt>
 File: jpeg_pipeline.png Graphic file (type png)
 <use jpeg_pipeline.png>
-Package pdftex.def Info: jpeg_pipeline.png  used on input line 159.
+Package pdftex.def Info: jpeg_pipeline.png  used on input line 161.
 (pdftex.def)             Requested size: 252.0pt x 52.94026pt.
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
-75.
+77.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-Underfull \hbox (badness 10000) in paragraph at lines 177--178
+Underfull \hbox (badness 10000) in paragraph at lines 179--180
 []\OT1/ptm/m/n/10 We pre-pro-cessed all in-put im-ages in our
  []
 
 
-Underfull \hbox (badness 7168) in paragraph at lines 177--178
+Underfull \hbox (badness 7168) in paragraph at lines 179--180
 \OT1/pcr/m/n/10 classify(image) \OT1/ptm/m/n/10 func-tion by con-vert-ing them 
 to
  []
 
 
-Underfull \hbox (badness 3333) in paragraph at lines 177--178
+Underfull \hbox (badness 3333) in paragraph at lines 179--180
 \OT1/ptm/m/n/10 of $\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 1]$\OT
 1/ptm/m/n/10 . We reg-u-lar-ized each RGB chan-nel of each
  []
 
 
-Underfull \hbox (badness 1371) in paragraph at lines 177--178
+Underfull \hbox (badness 1371) in paragraph at lines 179--180
 \OT1/ptm/m/n/10 and $\OML/cmm/m/it/10 ^^[ \OT1/cmr/m/n/10 = (0\OML/cmm/m/it/10 
 :\OT1/cmr/m/n/10 2023\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1
 /cmr/m/n/10 1994\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/
@@ -402,17 +402,30 @@ m/n/10 2010)$\OT1/ptm/m/n/10 . These val-ues for $\OML/cmm/m/it/10 ^^V$
  []
 
 
-Underfull \hbox (badness 3471) in paragraph at lines 177--178
+Underfull \hbox (badness 3471) in paragraph at lines 179--180
 \OT1/ptm/m/n/10 and $\OML/cmm/m/it/10 ^^[$ \OT1/ptm/m/n/10 were taken di-rectly
  from the orig-i-nal GitHub
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 177--178
+Underfull \hbox (badness 10000) in paragraph at lines 179--180
 \OT1/pcr/m/n/10 chenyaofo/image-classification-codebase
  []
 
 [4 <./jpeg_effect.png> <./jpeg_pipeline.png>]
+<../../figures/attack_baselines.png, id=40, 246.9225pt x 189.1065pt>
+File: ../../figures/attack_baselines.png Graphic file (type png)
+<use ../../figures/attack_baselines.png>
+Package pdftex.def Info: ../../figures/attack_baselines.png  used on input line
+ 186.
+(pdftex.def)             Requested size: 252.0pt x 192.99283pt.
+<../../figures/filter_strength.png, id=41, 514.8033pt x 398.6895pt>
+File: ../../figures/filter_strength.png Graphic file (type png)
+<use ../../figures/filter_strength.png>
+Package pdftex.def Info: ../../figures/filter_strength.png  used on input line 
+197.
+(pdftex.def)             Requested size: 412.80157pt x 319.70638pt.
+
 (./IEEE-conference-template-062824.bbl) Excluding 'comment' comment.
 
 ** Conference Paper **
@@ -425,8 +438,7 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[5
-
+[5 <../../figures/attack_baselines.png>] [6 <../../figures/filter_strength.png>
 ] (./IEEE-conference-template-062824.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -434,10 +446,10 @@ L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4395 strings out of 476106
- 69290 string characters out of 5793933
+ 4413 strings out of 476106
+ 69957 string characters out of 5793933
  1939975 words of memory out of 5000000
- 26360 multiletter control sequences out of 15000+600000
+ 26378 multiletter control sequences out of 15000+600000
  591100 words of font info for 96 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  57i,8n,65p,1217b,266s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -452,10 +464,10 @@ w/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8
 a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/sh
 are/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on IEEE-conference-template-062824.pdf (5 pages, 391049 bytes).
+Output written on IEEE-conference-template-062824.pdf (6 pages, 683156 bytes).
 PDF statistics:
- 94 PDF objects out of 1000 (max. 8388607)
- 50 compressed objects within 1 object stream
+ 101 PDF objects out of 1000 (max. 8388607)
+ 52 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 41 words of extra memory for PDF output out of 10000 (max. 10000000)
 
