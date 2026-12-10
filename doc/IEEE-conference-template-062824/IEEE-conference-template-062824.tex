@@ -3,6 +3,7 @@
 % The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 %Template version as of 6/27/2024
 
+\usepackage{comment}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -13,60 +14,30 @@
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
-\title{Conference Paper Title*\\
-{\footnotesize \textsuperscript{*}Note: Sub-titles are not captured for https://ieeexplore.ieee.org  and
-should not be used}
-\thanks{Identify applicable funding agency here. If none, delete this.}
-}
+\title{An Evaluation of Input Filters as Defenses for ResNet-20 Under Adversarial Attacks}
 
-\author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
+\author{\IEEEauthorblockN{Tyler Stephenson}
+\IEEEauthorblockA{\textit{Miami University} \\
+\textit{College of Engineering and Computing}\\
+stephetd@miamioh.edu}
 \and
-\IEEEauthorblockN{2\textsuperscript{nd} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{3\textsuperscript{rd} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{4\textsuperscript{th} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{5\textsuperscript{th} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
-\and
-\IEEEauthorblockN{6\textsuperscript{th} Given Name Surname}
-\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
-\textit{name of organization (of Aff.)}\\
-City, Country \\
-email address or ORCID}
+\IEEEauthorblockN{Thomas England}
+\IEEEauthorblockA{\textit{Miami University} \\
+\textit{College of Engineering and Computing}\\
+englantj@miamioh.edu}
 }
 
 \maketitle
 
+% may need to update this, especially the filters and attacks used, if they change.
 \begin{abstract}
-This document is a model and instructions for \LaTeX.
-This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
-or Math in Paper Title or Abstract.
+The purpose of this experiment is to determine what type of filter, when applied to an input image, can increase the robustness of a ResNet-20 Convolutional Neural Network (CNN) classifier trained on the CIFAR-10 dataset against adversarial attacks. The filters tested include a three-by-three and a five-by-five Guassian blur, bit-depth reduction, median filtering, and Joint Photographic Experts Group (JPEG) compression. Attacks tested include Projected Gradient Descent (PGD), Carlini-Wagner (C\&W), and One-Pixel Attack.
 \end{abstract}
 
-\begin{IEEEkeywords}
-component, formatting, style, styling, insert.
-\end{IEEEkeywords}
+
+
+% I've commented out this section since it contains all of the content from the default template. We'll overwrite this as we write our paper.
+\begin{comment}
 
 \section{Introduction}
 This document is a model and instructions for \LaTeX.
@@ -289,5 +260,7 @@ citation first, followed by the original foreign-language citation \cite{b6}.
 \vspace{12pt}
 \color{red}
 IEEE conference templates contain guidance text for composing and formatting conference papers. Please ensure that all template text is removed from your conference paper prior to submission to the conference. Failure to remove the template text from your paper may result in your paper not being published.
+
+\end{comment}
 
 \end{document}
