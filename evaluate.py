@@ -61,10 +61,12 @@ for quality in [90, 80, 70, 60, 50, 40, 30, 20, 10]:
 for bits in [7, 6, 5, 4, 3, 2, 1]:
     transforms_to_test.append(("bit_depth", bits, lambda a, b=bits: filters.bit_depth_reduction(a, b)))
 
-# gaussian blur, swept by the number of passes (more passes is harsher)
+# gaussian blur, swept by the number of passes (more passes is harsher).
+# both kernel sizes are tested so we can compare a gentle 3x3 against a wider 5x5.
 for passes in [1, 2, 3, 4]:
-    transforms_to_test.append(("blur", passes, lambda a, p=passes: filters.apply_convolution_matrix(a, filters.GAUSSIAN_BLUR_3x3, p)))
-
+    transforms_to_test.append(("blur_3x3", passes, lambda a, p=passes: filters.apply_convolution_matrix(a, filters.GAUSSIAN_BLUR_3x3, p)))
+for passes in [1, 2, 3, 4]:
+    transforms_to_test.append(("blur_5x5", passes, lambda a, p=passes: filters.apply_convolution_matrix(a, filters.GAUSSIAN_BLUR_5x5, p)))
 # median filter, swept by the neighborhood size (bigger is harsher)
 for size in [3, 5, 7]:
     transforms_to_test.append(("median", size, lambda a, s=size: filters.median_filter(a, s)))
